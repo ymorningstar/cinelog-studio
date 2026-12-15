@@ -1,0 +1,11 @@
+target/
+node_modules/
+ui/node_modules/
+ui/dist/
+cinelog-dev.db
+cinelog.db
+cinelog.db-wal
+cinelog.db-shm
+*.vault.json
+reports/
+.env

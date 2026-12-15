@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default CineLog capability",
+  "windows": ["main", "letterboxd-*"],
+  "permissions": ["core:default"]
+}
