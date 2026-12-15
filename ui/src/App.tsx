@@ -10,7 +10,10 @@ const THEMES = [
 const TAURI = (window as unknown as { __TAURI_INTERNALS__?: { invoke: (cmd:string,args:Record<string,unknown>)=>Promise<unknown> } }).__TAURI_INTERNALS__;
 
 async function call<T>(command:string, args:Record<string,unknown>):Promise<T>{
-  if(TAURI) return TAURI.invoke(command,args) as Promise<T>;
+  if(TAURI) {
+    if(command==="drafts") return TAURI.invoke("drafts",{filmId:args.film_id,stars:args.stars,language:args.lang,spoiler:Boolean(args.spoiler)}) as Promise<T>;
+    return TAURI.invoke(command,args) as Promise<T>;
+  }
   const params=new URLSearchParams(Object.entries(args).map(([k,v])=>[k,String(v)]));
   if(command==="films") { const data = await (await fetch(`/api/films?${params}`)).json(); return data.films as T; }
   if(command==="stats") return (await fetch("/api/stats")).json() as Promise<T>;
