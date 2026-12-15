@@ -40,6 +40,10 @@ flowchart LR
     vault["AES-256-GCM vault"] --> tmdb["TMDB token"]
 ```
 
+## Windows download
+
+**[Download the CineLog Studio v0.2.0 installer](https://github.com/ymorningstar/cinelog-studio/releases/latest)** — `.msi` and `_x64-setup.exe` built by Tauri v2 on Windows. Double-click, install, and run the desktop studio with no terminal.
+
 ## Quickstart
 
 Prerequisites: Rust 1.100+, Node 22+, and the platform Tauri v2 requirements (WebView2 on Windows).
