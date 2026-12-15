@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Install UI and Tauri CLI
+        run: |
+          cd ui
+          npm ci
+      - name: Build installer
+        run: ./ui/node_modules/.bin/tauri build
+      - name: Release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${{ github.ref_name }}" (Get-ChildItem -Recurse target/release/bundle -Include *.msi,*.exe).FullName --title "CineLog Studio ${{ github.ref_name }}" --notes "Tauri v2 Windows desktop app with local Letterboxd backlog, five themes, procedural ambient mixer, and human-in-the-loop Letterboxd checkout."
