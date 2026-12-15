@@ -9,3 +9,7 @@ cinelog.db-shm
 *.vault.json
 reports/
 .env
+
+cinelog-dev.db-wal
+cinelog-dev.db-shm
+src-tauri/gen/
