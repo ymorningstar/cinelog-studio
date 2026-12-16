@@ -66,6 +66,13 @@ impl Vault {
     }
 
     pub fn get(&self, provider: &str) -> Option<&str> { self.entries.get(provider).map(String::as_str) }
+
+    pub fn random_passphrase() -> String {
+        let mut bytes = [0u8; 32];
+        OsRng.fill_bytes(&mut bytes);
+        bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+    }
+
     pub fn providers(&self) -> Vec<String> { self.entries.keys().cloned().collect() }
     pub fn redact(secret: &str) -> String { if secret.len() <= 6 { "***".into() } else { format!("{}...{}", &secret[..3], &secret[secret.len()-2..]) } }
 }

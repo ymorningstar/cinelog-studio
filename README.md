@@ -42,7 +42,7 @@ flowchart LR
 
 ## Windows download
 
-**[Download the CineLog Studio v0.2.1 installer](https://github.com/ymorningstar/cinelog-studio/releases/latest)** — `.msi` and `_x64-setup.exe` built by Tauri v2 on Windows. Double-click, install, and run the desktop studio with no terminal.
+**[Download the CineLog Studio v0.2.2 installer](https://github.com/ymorningstar/cinelog-studio/releases/latest)** — `.msi` and `_x64-setup.exe` built by Tauri v2 on Windows. Double-click, install, and run the desktop studio with no terminal.
 
 ## Quickstart
 
@@ -74,7 +74,7 @@ Selecting a film reveals **Open Letterboxd beside studio**. In Tauri this builds
 
 ## BYOK AI drafts
 
-CineLog now ships a 65-provider catalog with live model discovery (OpenAI-compatible `/models`, Anthropic, Ollama tags) and ordered fallbacks. Open **AI provider** in the film panel, paste a key, discover models, and the four drafts come from the selected model; without a key, the deterministic four-template drafts remain. Keys are held in memory for the app session and are never written to SQLite or logs. A future release will route them through the encrypted vault.
+CineLog now ships a 65-provider catalog with live model discovery (OpenAI-compatible `/models`, Anthropic, Ollama tags) and ordered fallbacks. Open **AI provider** in the film panel, paste a key, discover models, and the four drafts come from the selected model; without a key, the deterministic four-template drafts remain. Keys are encrypted in the local AES-256-GCM vault before use; they never enter SQLite or logs.
 
 ## Tests
 
