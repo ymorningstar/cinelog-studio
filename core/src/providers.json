@@ -1,0 +1,587 @@
+[
+  {
+    "id": "nvidia",
+    "name": "NVIDIA NIM",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "env": "NVIDIA_API_KEY",
+    "free": true
+  },
+  {
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://openrouter.ai/api/v1",
+    "env": "OPENROUTER_API_KEY",
+    "free": true
+  },
+  {
+    "id": "groq",
+    "name": "Groq",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://api.groq.com/openai/v1",
+    "env": "GROQ_API_KEY",
+    "free": true
+  },
+  {
+    "id": "cerebras",
+    "name": "Cerebras",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://api.cerebras.ai/v1",
+    "env": "CEREBRAS_API_KEY",
+    "free": true
+  },
+  {
+    "id": "sambanova",
+    "name": "SambaNova",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://api.sambanova.ai/v1",
+    "env": "SAMBANOVA_API_KEY",
+    "free": true
+  },
+  {
+    "id": "gemini",
+    "name": "Google Gemini (AI Studio)",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "env": "GEMINI_API_KEY",
+    "free": true
+  },
+  {
+    "id": "huggingface",
+    "name": "Hugging Face Router",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://router.huggingface.co/v1",
+    "env": "HUGGINGFACE_API_KEY",
+    "free": true
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare Workers AI",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://api.cloudflare.com/client/v4/accounts",
+    "env": "CLOUDFLARE_API_KEY",
+    "free": true
+  },
+  {
+    "id": "github",
+    "name": "GitHub Copilot / Models",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://models.github.ai/inference",
+    "env": "GITHUB_API_KEY",
+    "free": true
+  },
+  {
+    "id": "pollinations",
+    "name": "Pollinations Free",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://text.pollinations.ai/openai",
+    "env": "POLLINATIONS_API_KEY",
+    "free": true
+  },
+  {
+    "id": "clinepass",
+    "name": "ClinePass",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://api.cline.bot/api/v1",
+    "env": "CLINEPASS_API_KEY",
+    "free": true
+  },
+  {
+    "id": "kilo",
+    "name": "Kilo.ai",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://api.kilocode.ai/api/openrouter",
+    "env": "KILO_API_KEY",
+    "free": true
+  },
+  {
+    "id": "opencode-zen",
+    "name": "OpenCode Zen",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://opencode.ai/zen/v1",
+    "env": "OPENCODE_ZEN_API_KEY",
+    "free": true
+  },
+  {
+    "id": "opencode-go",
+    "name": "OpenCode Go",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://opencode.ai/go/v1",
+    "env": "OPENCODE_GO_API_KEY",
+    "free": true
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel AI Gateway",
+    "category": "cloud/free",
+    "kind": "openai",
+    "base_url": "https://ai-gateway.vercel.sh/v1",
+    "env": "VERCEL_API_KEY",
+    "free": true
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "category": "flagship",
+    "kind": "anthropic",
+    "base_url": "https://api.anthropic.com",
+    "env": "ANTHROPIC_API_KEY",
+    "free": false
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI API",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "env": "OPENAI_API_KEY",
+    "free": false
+  },
+  {
+    "id": "chatgpt",
+    "name": "OpenAI / ChatGPT",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "env": "CHATGPT_API_KEY",
+    "free": false
+  },
+  {
+    "id": "vertex",
+    "name": "Google Vertex AI",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://aiplatform.googleapis.com",
+    "env": "VERTEX_API_KEY",
+    "free": false
+  },
+  {
+    "id": "bedrock",
+    "name": "Amazon Bedrock",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://bedrock-runtime.us-east-1.amazonaws.com",
+    "env": "BEDROCK_API_KEY",
+    "free": false
+  },
+  {
+    "id": "azure",
+    "name": "Azure OpenAI",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://YOUR.openai.azure.com/openai",
+    "env": "AZURE_API_KEY",
+    "free": false
+  },
+  {
+    "id": "xai",
+    "name": "xAI Grok",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://api.x.ai/v1",
+    "env": "XAI_API_KEY",
+    "free": false
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://api.deepseek.com/v1",
+    "env": "DEEPSEEK_API_KEY",
+    "free": false
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://api.mistral.ai/v1",
+    "env": "MISTRAL_API_KEY",
+    "free": false
+  },
+  {
+    "id": "codestral",
+    "name": "Codestral",
+    "category": "flagship",
+    "kind": "openai",
+    "base_url": "https://codestral.mistral.ai/v1",
+    "env": "CODESTRAL_API_KEY",
+    "free": false
+  },
+  {
+    "id": "cohere",
+    "name": "Cohere",
+    "category": "flagship",
+    "kind": "cohere",
+    "base_url": "https://api.cohere.com/v2",
+    "env": "COHERE_API_KEY",
+    "free": false
+  },
+  {
+    "id": "together",
+    "name": "Together AI",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.together.example/v1",
+    "env": "TOGETHER_API_KEY",
+    "free": false
+  },
+  {
+    "id": "deepinfra",
+    "name": "DeepInfra",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.deepinfra.example/v1",
+    "env": "DEEPINFRA_API_KEY",
+    "free": false
+  },
+  {
+    "id": "fireworks",
+    "name": "Fireworks AI",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.fireworks.example/v1",
+    "env": "FIREWORKS_API_KEY",
+    "free": false
+  },
+  {
+    "id": "nebius",
+    "name": "Nebius Token Factory",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.nebius.example/v1",
+    "env": "NEBIUS_API_KEY",
+    "free": false
+  },
+  {
+    "id": "novita",
+    "name": "Novita AI",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.novita.example/v1",
+    "env": "NOVITA_API_KEY",
+    "free": false
+  },
+  {
+    "id": "dashscope",
+    "name": "Alibaba Cloud DashScope",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.dashscope.example/v1",
+    "env": "DASHSCOPE_API_KEY",
+    "free": false
+  },
+  {
+    "id": "qwen-token",
+    "name": "QwenCloud Token",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.qwen-token.example/v1",
+    "env": "QWEN_TOKEN_API_KEY",
+    "free": false
+  },
+  {
+    "id": "qwen-coding",
+    "name": "QwenCloud Coding",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.qwen-coding.example/v1",
+    "env": "QWEN_CODING_API_KEY",
+    "free": false
+  },
+  {
+    "id": "kimi",
+    "name": "Kimi",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.kimi.example/v1",
+    "env": "KIMI_API_KEY",
+    "free": false
+  },
+  {
+    "id": "kimi-code",
+    "name": "Kimi Code",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.kimi-code.example/v1",
+    "env": "KIMI_CODE_API_KEY",
+    "free": false
+  },
+  {
+    "id": "minimax",
+    "name": "MiniMax",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.minimax.example/v1",
+    "env": "MINIMAX_API_KEY",
+    "free": false
+  },
+  {
+    "id": "siliconflow",
+    "name": "SiliconFlow",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.siliconflow.example/v1",
+    "env": "SILICONFLOW_API_KEY",
+    "free": false
+  },
+  {
+    "id": "zai",
+    "name": "Z.ai",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.zai.example/v1",
+    "env": "ZAI_API_KEY",
+    "free": false
+  },
+  {
+    "id": "zai-api",
+    "name": "Z.ai API",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.zai-api.example/v1",
+    "env": "ZAI_API_API_KEY",
+    "free": false
+  },
+  {
+    "id": "chutes",
+    "name": "Chutes",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.chutes.example/v1",
+    "env": "CHUTES_API_KEY",
+    "free": false
+  },
+  {
+    "id": "featherless",
+    "name": "Featherless AI",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.featherless.example/v1",
+    "env": "FEATHERLESS_API_KEY",
+    "free": false
+  },
+  {
+    "id": "scaleway",
+    "name": "Scaleway",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.scaleway.example/v1",
+    "env": "SCALEWAY_API_KEY",
+    "free": false
+  },
+  {
+    "id": "wandb",
+    "name": "W&B Inference",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.wandb.example/v1",
+    "env": "WANDB_API_KEY",
+    "free": false
+  },
+  {
+    "id": "lightning",
+    "name": "Lightning AI",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.lightning.example/v1",
+    "env": "LIGHTNING_API_KEY",
+    "free": false
+  },
+  {
+    "id": "poolside",
+    "name": "Poolside AI",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.poolside.example/v1",
+    "env": "POOLSIDE_API_KEY",
+    "free": false
+  },
+  {
+    "id": "zenmux",
+    "name": "ZenMux",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.zenmux.example/v1",
+    "env": "ZENMUX_API_KEY",
+    "free": false
+  },
+  {
+    "id": "opper",
+    "name": "Opper",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.opper.example/v1",
+    "env": "OPPER_API_KEY",
+    "free": false
+  },
+  {
+    "id": "tokenrouter",
+    "name": "TokenRouter",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.tokenrouter.example/v1",
+    "env": "TOKENROUTER_API_KEY",
+    "free": false
+  },
+  {
+    "id": "nararoute",
+    "name": "NaraRoute",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.nararoute.example/v1",
+    "env": "NARAROUTE_API_KEY",
+    "free": false
+  },
+  {
+    "id": "orcarouter",
+    "name": "OrcaRouter",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.orcarouter.example/v1",
+    "env": "ORCAROUTER_API_KEY",
+    "free": false
+  },
+  {
+    "id": "atlas",
+    "name": "Atlas Cloud",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.atlas.example/v1",
+    "env": "ATLAS_API_KEY",
+    "free": false
+  },
+  {
+    "id": "wafer",
+    "name": "Wafer",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.wafer.example/v1",
+    "env": "WAFER_API_KEY",
+    "free": false
+  },
+  {
+    "id": "agnes",
+    "name": "Agnes AI",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.agnes.example/v1",
+    "env": "AGNES_API_KEY",
+    "free": false
+  },
+  {
+    "id": "llm7",
+    "name": "LLM7.io",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.llm7.example/v1",
+    "env": "LLM7_API_KEY",
+    "free": false
+  },
+  {
+    "id": "experiential",
+    "name": "Experiential Labs",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.experiential.example/v1",
+    "env": "EXPERIENTIAL_API_KEY",
+    "free": false
+  },
+  {
+    "id": "cheaper",
+    "name": "Cheaper Inference",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.cheaper.example/v1",
+    "env": "CHEAPER_API_KEY",
+    "free": false
+  },
+  {
+    "id": "xkiro",
+    "name": "xKiro",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.xkiro.example/v1",
+    "env": "XKIRO_API_KEY",
+    "free": false
+  },
+  {
+    "id": "ollama-cloud",
+    "name": "Ollama Cloud",
+    "category": "global",
+    "kind": "openai",
+    "base_url": "https://api.ollama-cloud.example/v1",
+    "env": "OLLAMA_CLOUD_API_KEY",
+    "free": false
+  },
+  {
+    "id": "ollama",
+    "name": "Ollama",
+    "category": "local",
+    "kind": "openai",
+    "base_url": "http://127.0.0.1:11434/v1",
+    "env": "",
+    "free": true
+  },
+  {
+    "id": "lmstudio",
+    "name": "LM Studio",
+    "category": "local",
+    "kind": "openai",
+    "base_url": "http://127.0.0.1:1234/v1",
+    "env": "",
+    "free": true
+  },
+  {
+    "id": "llamacpp",
+    "name": "LLaMA.cpp",
+    "category": "local",
+    "kind": "openai",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "env": "",
+    "free": true
+  },
+  {
+    "id": "custom-openai-chat",
+    "name": "Custom OpenAI Chat",
+    "category": "custom",
+    "kind": "openai",
+    "base_url": "https://example.com/v1",
+    "env": "",
+    "free": false
+  },
+  {
+    "id": "custom-openai-responses",
+    "name": "Custom OpenAI Responses",
+    "category": "custom",
+    "kind": "openai",
+    "base_url": "https://example.com/v1",
+    "env": "",
+    "free": false
+  },
+  {
+    "id": "custom-anthropic",
+    "name": "Custom Anthropic Messages",
+    "category": "custom",
+    "kind": "anthropic",
+    "base_url": "https://example.com",
+    "env": "",
+    "free": false
+  }
+]

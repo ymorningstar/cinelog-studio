@@ -36,12 +36,19 @@ export default function App(){
   const [levels,setLevels]=useState<Record<Channel,number>>({projector:35,rain:20,vinyl:15,cafe:18,noise:10});
   const [toast,setToast]=useState<string|null>(null);
   const [importPath,setImportPath]=useState("");
+  const [aiOpen,setAiOpen]=useState(false); const [catalog,setCatalog]=useState<Array<{id:string;name:string;category:string}>>([]);
+  const [aiProvider,setAiProvider]=useState("openai"); const [aiKey,setAiKey]=useState(""); const [aiModel,setAiModel]=useState("");
+  const [aiModels,setAiModels]=useState<string[]>([]); const [aiNote,setAiNote]=useState(""); const [aiUsed,setAiUsed]=useState(false);
   const mixer=useRef<AmbientMixer|null>(null);
 
   useEffect(()=>{ call<Film[]>("films",{search}).then(setFilms).catch((e:Error)=>setToast(e.message)); },[search]);
   useEffect(()=>{ call<Stats>("stats",{}).then(setStats).catch(()=>undefined); },[]);
   useEffect(()=>{ document.documentElement.dataset.theme=theme; },[theme]);
-  useEffect(()=>{ if(!selected) return; call<{drafts:Draft[];letterboxd:string|null}>("drafts",{film_id:selected.id,stars,lang,spoiler:spoiler?1:0}).then(data=>{setDrafts(data.drafts);setLetterboxd(data.letterboxd)}).catch((e:Error)=>setToast(e.message)); },[selected,stars,lang,spoiler]);
+  useEffect(()=>{ if(!selected) return;
+    const args={film_id:selected.id,stars,lang,spoiler:spoiler?1:0};
+    const request = TAURI && aiKey && aiModel ? TAURI.invoke("ai_drafts",{filmId:selected.id,stars,language:lang,spoiler,providerId:aiProvider,model:aiModel,apiKey:aiKey}) as Promise<{drafts:Draft[];letterboxd:string|null;ai:boolean;error?:string}> : call<{drafts:Draft[];letterboxd:string|null;ai?:boolean}>("drafts",args);
+    request.then(data=>{setDrafts(data.drafts); setLetterboxd((data as {letterboxd?:string|null}).letterboxd ?? null); setAiUsed(Boolean((data as {ai?:boolean}).ai)); const err=(data as {error?:string}).error; if(err) setToast(`AI provider failed, using offline drafts: ${err}`);}).catch((e:Error)=>setToast(e.message));
+  },[selected,stars,lang,spoiler,aiProvider,aiModel]);
 
   const decades=useMemo(()=>stats?.decades??[],[stats]);
   const maxDecade=Math.max(...decades.map(([,n])=>n),1);
@@ -51,6 +58,8 @@ export default function App(){
   function nextFilm(direction:number){ if(!selected||!films.length) return; const index=films.findIndex(f=>f.id===selected.id); setSelected(films[(index+direction+films.length)%films.length]??films[0]!); }
   function copyDraft(index:number){ const draft=drafts[index]; if(!draft) return; void navigator.clipboard?.writeText(draft.body); setToast(`Draft ${index+1} copied — paste it and choose your own stars.`); }
   useEffect(()=>{ function onKey(event:KeyboardEvent){ if(event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement) return; if(event.key==="s") nextFilm(1); if(event.key==="n") nextFilm(1); if(event.key.toLowerCase()==="m") mute(); if(["1","2","3","4"].includes(event.key)) copyDraft(Number(event.key)-1); } window.addEventListener("keydown",onKey); return ()=>window.removeEventListener("keydown",onKey); });
+  async function openAi(){ setAiOpen(true); setAiNote("Keys remain in this app session; nothing is written to the log or database."); try{ setCatalog(await TAURI!.invoke("providers_catalog",{}) as Array<{id:string;name:string;category:string}>); }catch(e){ setAiNote((e as Error).message); } }
+  async function discoverAi(){ if(!aiKey.trim()){setAiNote("Paste the provider key first.");return} try{ const data=await TAURI!.invoke("discover_models",{providerId:aiProvider,apiKey:aiKey,baseUrl:null}) as {models:string[];source:string;error?:string}; setAiModels(data.models); setAiModel(data.models[0]??""); setAiNote(`Models: ${data.source}${data.error?` · ${data.error}`:""}. You can paste any model id manually.`); }catch(e){setAiNote((e as Error).message)} }
   async function importZip(){ if(!TAURI){setToast("ZIP import is available in the desktop app. Browser demo loads the bundled fixture.");return} if(!importPath.trim()){setToast("Choose the Letterboxd export ZIP path first.");return} try{ const result=await TAURI.invoke("import_letterboxd",{path:importPath.trim()}) as {imported:number;skipped:number}; setToast(`Imported ${result.imported} films, skipped ${result.skipped} duplicates.`); const data=await call<Film[]>("films",{search:""}); setFilms(data); }catch(e){setToast((e as Error).message)} }
   async function openLetterboxd(){ if(!letterboxd) return; try{ if(TAURI) await TAURI.invoke("open_letterboxd",{imdbId:selected?.imdb_id}); else window.open(letterboxd,"_blank","noopener"); setToast("Letterboxd opened beside the studio. You sign in, choose stars, edit, and submit yourself."); }catch(e){setToast((e as Error).message)} }
 
@@ -79,6 +88,7 @@ export default function App(){
         <div className="film-panel"><p className="eyebrow">{selected.year} · {selected.country??"—"} · {selected.runtime??"?"} min</p><h2>{selected.title}</h2><p className="synopsis">{selected.synopsis??"No synopsis cached yet. Import metadata or fetch TMDB."}</p><dl><div><dt>Director</dt><dd>{selected.director??"—"}</dd></div><div><dt>Genre</dt><dd>{selected.genre??"—"}</dd></div><div><dt>IMDb</dt><dd>{selected.imdb_id??"—"}</dd></div></dl>
           <div className="controls"><label>Stars<input type="range" min="1" max="5" step="0.5" value={stars} onChange={e=>setStars(Number(e.target.value))}/><b>{stars} ★</b></label>
           <div className="toggles"><button className={lang==="en"?"active":""} onClick={()=>setLang("en")}>EN</button><button className={lang==="ar"?"active":""} onClick={()=>setLang("ar")}>AR</button><label className="spoiler"><input type="checkbox" checked={spoiler} onChange={e=>setSpoiler(e.target.checked)}/> spoiler</label></div></div>
+          <div className="ai-row"><button onClick={()=>void openAi()} disabled={!TAURI}>AI provider{aiModel?` · ${aiModel}`:""}</button><span>{aiUsed?"AI drafts active":"offline drafts"}</span></div>
           <div className="import-row"><input value={importPath} onChange={e=>setImportPath(e.target.value)} placeholder="C:\Users\you\Downloads\letterboxd-export.zip" aria-label="Letterboxd ZIP path"/><button onClick={()=>void importZip()}>Import ZIP</button></div>
           <button className="split" onClick={openLetterboxd} disabled={!letterboxd}>Open Letterboxd beside studio →</button>
           <p className="human">Human-in-the-loop: the app never posts, never selects stars for you, and never handles verification. You finish the entry yourself.</p>
@@ -90,6 +100,7 @@ export default function App(){
         </div>
       </section>:<section className="empty-state"><h2>Select a film from the backlog.</h2><p>Imports come from the official Letterboxd export ZIP. Drafts are deterministic; the split-screen Letterboxd panel is where a human finishes the post.</p></section>}
     </main>
+    {aiOpen&&<div className="ai-backdrop" onClick={()=>setAiOpen(false)}><div className="ai-modal" onClick={e=>e.stopPropagation()}><div className="drafts-head"><div><p className="eyebrow">BYOK · 65 providers</p><h2>AI drafts</h2></div><button className="close" onClick={()=>setAiOpen(false)}>×</button></div><p className="muted">A configured key enables real model calls. Without one, the deterministic four drafts remain. Keys are held in memory only.</p><label className="label">Provider<select value={aiProvider} onChange={e=>{setAiProvider(e.target.value);setAiModels([]);setAiModel("")}}>{catalog.map(p=><option key={p.id} value={p.id}>{p.name} · {p.category}</option>)}</select></label><div className="key-row"><input type="password" value={aiKey} onChange={e=>setAiKey(e.target.value)} placeholder="Provider API key"/><button className="secondary" onClick={()=>void discoverAi()}>Discover models</button></div><label className="label">Model<input value={aiModel} onChange={e=>setAiModel(e.target.value)} placeholder="Paste a model id or discover"/></label>{aiModels.length>0&&<div className="model-chips">{aiModels.slice(0,30).map(m=><button key={m} onClick={()=>setAiModel(m)}>{m}</button>)}</div>}<p className="note">{aiNote}</p><button className="secondary" onClick={()=>setAiOpen(false)}>Use these settings</button></div></div>}
     {toast&&<div className="toast" onClick={()=>setToast(null)}>{toast}<button>×</button></div>}
   </div>
 }

@@ -2,6 +2,7 @@ pub mod db;
 pub mod drafts;
 pub mod import;
 pub mod models;
+pub mod providers;
 pub mod tmdb;
 pub mod vault;
 

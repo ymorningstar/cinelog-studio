@@ -60,3 +60,16 @@ fn vault_encrypts_and_rejects_wrong_passphrase() {
     assert!(Vault::open(&path, "wrong pass").is_err());
     assert!(Vault::redact("secret-token-123").contains("..."));
 }
+
+#[test]
+fn provider_catalog_and_offline_fallback() {
+    let providers = cinelog_core::providers::catalog();
+    assert!(providers.len() >= 63);
+    assert!(providers.iter().any(|p| p.id == "anthropic"));
+    assert!(!cinelog_core::providers::curated("openai").is_empty());
+    let store = Store::open(tmp("providers.db")).unwrap();
+    import_zip(&store, "../tests-fixtures/letterboxd.zip").unwrap();
+    let film = store.film("cairo-station-1958").unwrap().unwrap();
+    let drafts = cinelog_core::providers::offline_or_ai(&film, 4.0, "en", false, None, None, None);
+    assert_eq!(drafts.len(), 4);
+}
