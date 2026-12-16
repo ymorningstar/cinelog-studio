@@ -42,7 +42,7 @@ flowchart LR
 
 ## Windows download
 
-**[Download the CineLog Studio v0.2.0 installer](https://github.com/ymorningstar/cinelog-studio/releases/latest)** — `.msi` and `_x64-setup.exe` built by Tauri v2 on Windows. Double-click, install, and run the desktop studio with no terminal.
+**[Download the CineLog Studio v0.2.1 installer](https://github.com/ymorningstar/cinelog-studio/releases/latest)** — `.msi` and `_x64-setup.exe` built by Tauri v2 on Windows. Double-click, install, and run the desktop studio with no terminal.
 
 ## Quickstart
 
@@ -71,6 +71,10 @@ The UI automatically uses Tauri `invoke` inside the desktop shell and `/api/*` i
 ### Split-screen checkout
 
 Selecting a film reveals **Open Letterboxd beside studio**. In Tauri this builds a second native WebviewWindow (760×900 at x=700), so the sign-in page loads normally. In a browser it opens a tab. The app does not fill the review box, select stars, or submit.
+
+## BYOK AI drafts
+
+CineLog now ships a 65-provider catalog with live model discovery (OpenAI-compatible `/models`, Anthropic, Ollama tags) and ordered fallbacks. Open **AI provider** in the film panel, paste a key, discover models, and the four drafts come from the selected model; without a key, the deterministic four-template drafts remain. Keys are held in memory for the app session and are never written to SQLite or logs. A future release will route them through the encrypted vault.
 
 ## Tests
 
