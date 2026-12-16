@@ -35,6 +35,7 @@ export default function App(){
   const [muted,setMuted]=useState(false);
   const [levels,setLevels]=useState<Record<Channel,number>>({projector:35,rain:20,vinyl:15,cafe:18,noise:10});
   const [toast,setToast]=useState<string|null>(null);
+  const [importPath,setImportPath]=useState("");
   const mixer=useRef<AmbientMixer|null>(null);
 
   useEffect(()=>{ call<Film[]>("films",{search}).then(setFilms).catch((e:Error)=>setToast(e.message)); },[search]);
@@ -50,6 +51,7 @@ export default function App(){
   function nextFilm(direction:number){ if(!selected||!films.length) return; const index=films.findIndex(f=>f.id===selected.id); setSelected(films[(index+direction+films.length)%films.length]??films[0]!); }
   function copyDraft(index:number){ const draft=drafts[index]; if(!draft) return; void navigator.clipboard?.writeText(draft.body); setToast(`Draft ${index+1} copied — paste it and choose your own stars.`); }
   useEffect(()=>{ function onKey(event:KeyboardEvent){ if(event.target instanceof HTMLInputElement||event.target instanceof HTMLTextAreaElement) return; if(event.key==="s") nextFilm(1); if(event.key==="n") nextFilm(1); if(event.key.toLowerCase()==="m") mute(); if(["1","2","3","4"].includes(event.key)) copyDraft(Number(event.key)-1); } window.addEventListener("keydown",onKey); return ()=>window.removeEventListener("keydown",onKey); });
+  async function importZip(){ if(!TAURI){setToast("ZIP import is available in the desktop app. Browser demo loads the bundled fixture.");return} if(!importPath.trim()){setToast("Choose the Letterboxd export ZIP path first.");return} try{ const result=await TAURI.invoke("import_letterboxd",{path:importPath.trim()}) as {imported:number;skipped:number}; setToast(`Imported ${result.imported} films, skipped ${result.skipped} duplicates.`); const data=await call<Film[]>("films",{search:""}); setFilms(data); }catch(e){setToast((e as Error).message)} }
   async function openLetterboxd(){ if(!letterboxd) return; try{ if(TAURI) await TAURI.invoke("open_letterboxd",{imdbId:selected?.imdb_id}); else window.open(letterboxd,"_blank","noopener"); setToast("Letterboxd opened beside the studio. You sign in, choose stars, edit, and submit yourself."); }catch(e){setToast((e as Error).message)} }
 
   return <div className="app">
@@ -77,6 +79,7 @@ export default function App(){
         <div className="film-panel"><p className="eyebrow">{selected.year} · {selected.country??"—"} · {selected.runtime??"?"} min</p><h2>{selected.title}</h2><p className="synopsis">{selected.synopsis??"No synopsis cached yet. Import metadata or fetch TMDB."}</p><dl><div><dt>Director</dt><dd>{selected.director??"—"}</dd></div><div><dt>Genre</dt><dd>{selected.genre??"—"}</dd></div><div><dt>IMDb</dt><dd>{selected.imdb_id??"—"}</dd></div></dl>
           <div className="controls"><label>Stars<input type="range" min="1" max="5" step="0.5" value={stars} onChange={e=>setStars(Number(e.target.value))}/><b>{stars} ★</b></label>
           <div className="toggles"><button className={lang==="en"?"active":""} onClick={()=>setLang("en")}>EN</button><button className={lang==="ar"?"active":""} onClick={()=>setLang("ar")}>AR</button><label className="spoiler"><input type="checkbox" checked={spoiler} onChange={e=>setSpoiler(e.target.checked)}/> spoiler</label></div></div>
+          <div className="import-row"><input value={importPath} onChange={e=>setImportPath(e.target.value)} placeholder="C:\Users\you\Downloads\letterboxd-export.zip" aria-label="Letterboxd ZIP path"/><button onClick={()=>void importZip()}>Import ZIP</button></div>
           <button className="split" onClick={openLetterboxd} disabled={!letterboxd}>Open Letterboxd beside studio →</button>
           <p className="human">Human-in-the-loop: the app never posts, never selects stars for you, and never handles verification. You finish the entry yourself.</p>
           <div className="nav"><button onClick={()=>nextFilm(-1)}>← S / N</button><button onClick={()=>nextFilm(1)}>next →</button></div>
